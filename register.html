@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <!--Title-->
+    <title>Cryptionary</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="author" content="" />
+    <meta name="robots" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Cryptionary" />
+    <meta property="og:title" content="Cryptionary" />
+    <meta property="og:description" content="Cryptionary" />
+
+    <!-- MOBILE SPECIFIC -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- FAVICONS ICON -->
+    <link rel="shortcut icon" type="image/png" href="images/favicon.png" />
+    <link
+      href="vendor/bootstrap-select/dist/css/bootstrap-select.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="vendor/swiper/css/swiper-bundle.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0"
+    />
+
+    <!--Extra Css-->
+
+    <link rel="stylesheet" href="extra/css/bootstrap.min.css" />
+
+    <!-- Icomoon Font Icons css -->
+    <link rel="stylesheet" href="extra/fonts/style.css" />
+
+    <!-- Main css -->
+    <link rel="stylesheet" href="extra/css/main.css" />
+
+    <!-- *************
+			************ Vendor Css Files *************
+		************ -->
+
+    <!-- Mega Menu -->
+    <link rel="stylesheet" href="extra/vendor/megamenu/css/megamenu.css" />
+
+    <!-- Search Filter JS -->
+    <link
+      rel="stylesheet"
+      href="extra/vendor/search-filter/search-filter.css"
+    />
+    <link
+      rel="stylesheet"
+      href="extra/vendor/search-filter/custom-search-filter.css"
+    />
+
+    <!-- Date Range CSS -->
+    <link rel="stylesheet" href="extra/vendor/daterange/daterange.css" />
+
+    <!-- Extra CSS Stop-->
+
+    <!-- Style css -->
+    <link class="main-css" href="dashboard/css/style.css" rel="stylesheet" />
+    <!-- style css for this template -->
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  </head>
+
+  <body class="body">
+    <div class="authincation d-flex flex-column flex-lg-row flex-column-fluid">
+      <div class="login-aside text-center d-flex flex-column flex-row-auto">
+        <div class="d-flex flex-column-auto flex-column pt-lg-40 pt-15">
+          <div class="text-center mb-lg-4 mb-2 pt-5 logo">
+            <a href="../">
+              <img src="images/logo-white.png" alt="" />
+            </a>
+          </div>
+          <h3 class="mb-2 text-white">Sign Up For An Account!</h3>
+          <p class="mb-4">Please register to have access.</p>
+        </div>
+        <div class="aside-image position-relative"></div>
+      </div>
+      <div
+        class="container flex-row-fluid d-flex flex-column justify-content-center position-relative overflow-hidden p-7 mx-auto"
+      >
+        <div class="d-flex justify-content-center h-100 align-items-center">
+          <div id="loadingPop">
+            <input
+              type="button"
+              class="b-close"
+              style="
+                cursor: pointer;
+                position: absolute;
+                right: 10px;
+                top: 5px;
+                font-size: 18px;
+                font-weight: bold;
+                display: none;
+              "
+              id="CloseMeNowLog"
+            />
+            <i class="fa fa-spin fa-spinner" style="font-size: 40px"></i>
+          </div>
+
+          <div id="popUpLoader">
+            <input
+              type="button"
+              class="b-close"
+              style="
+                cursor: pointer;
+                position: absolute;
+                right: 10px;
+                top: 5px;
+                font-size: 18px;
+                font-weight: bold;
+                display: none;
+              "
+              id="ClosePopLoader"
+            />
+
+            <div id="processing">
+              <i class="fa fa-spin fa-spinner" style="font-size: 40px"></i>
+            </div>
+          </div>
+
+          <div class="authincation-content style-2">
+            <div class="row no-gutters">
+              <div class="col-xl-12 tab-content">
+                <div
+                  id="sign-up"
+                  class="auth-form tab-pane fade show active form-validation"
+                >
+                  <form
+                    name="profileForm"
+                    id="profileForm"
+                    method="post"
+                    onsubmit="return false"
+                  >
+                    <input
+                      type="hidden"
+                      name="acctSignUp"
+                      id="acctSignUp"
+                      value="1"
+                    />
+
+                    <div class="text-center mb-4">
+                      <h3 class="text-center mb-2 text-dark">
+                        Account Registration
+                      </h3>
+                      <!--
+										<span>Your Social Campaigns</span>
+										-->
+                    </div>
+
+                    <input
+                      type="hidden"
+                      name="cntCur1"
+                      id="cntCur1"
+                      value="AFN"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur2"
+                      id="cntCur2"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur3"
+                      id="cntCur3"
+                      value="LEK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur4"
+                      id="cntCur4"
+                      value="DZD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur5"
+                      id="cntCur5"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur6"
+                      id="cntCur6"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur7"
+                      id="cntCur7"
+                      value="AOA"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur8"
+                      id="cntCur8"
+                      value="XCD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur9"
+                      id="cntCur9"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur10"
+                      id="cntCur10"
+                      value="XCD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur11"
+                      id="cntCur11"
+                      value="ARS"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur12"
+                      id="cntCur12"
+                      value="AMD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur13"
+                      id="cntCur13"
+                      value="AWG"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur14"
+                      id="cntCur14"
+                      value="SHP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur15"
+                      id="cntCur15"
+                      value="AUD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur16"
+                      id="cntCur16"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur17"
+                      id="cntCur17"
+                      value="AZN"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur18"
+                      id="cntCur18"
+                      value="BSD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur19"
+                      id="cntCur19"
+                      value="BHD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur20"
+                      id="cntCur20"
+                      value="BDT"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur21"
+                      id="cntCur21"
+                      value="BBD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur22"
+                      id="cntCur22"
+                      value="BYR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur23"
+                      id="cntCur23"
+                      value="BZD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur24"
+                      id="cntCur24"
+                      value="XOF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur25"
+                      id="cntCur25"
+                      value="BMD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur26"
+                      id="cntCur26"
+                      value="BTN"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur27"
+                      id="cntCur27"
+                      value="BOB"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur28"
+                      id="cntCur28"
+                      value="BAM"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur29"
+                      id="cntCur29"
+                      value="BWP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur30"
+                      id="cntCur30"
+                      value="BRL"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur31"
+                      id="cntCur31"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur32"
+                      id="cntCur32"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur33"
+                      id="cntCur33"
+                      value="BND"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur34"
+                      id="cntCur34"
+                      value="BGN"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur35"
+                      id="cntCur35"
+                      value="XOF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur36"
+                      id="cntCur36"
+                      value="BIF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur37"
+                      id="cntCur37"
+                      value="KHR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur38"
+                      id="cntCur38"
+                      value="XAF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur39"
+                      id="cntCur39"
+                      value="CAD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur40"
+                      id="cntCur40"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur41"
+                      id="cntCur41"
+                      value="CVE"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur42"
+                      id="cntCur42"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur43"
+                      id="cntCur43"
+                      value="KYD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur44"
+                      id="cntCur44"
+                      value="XAF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur45"
+                      id="cntCur45"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur46"
+                      id="cntCur46"
+                      value="XAF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur47"
+                      id="cntCur47"
+                      value="CLP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur48"
+                      id="cntCur48"
+                      value="CNY"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur49"
+                      id="cntCur49"
+                      value="AUD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur50"
+                      id="cntCur50"
+                      value="AUD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur51"
+                      id="cntCur51"
+                      value="COP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur52"
+                      id="cntCur52"
+                      value="KMF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur53"
+                      id="cntCur53"
+                      value="XAF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur54"
+                      id="cntCur54"
+                      value="CDF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur55"
+                      id="cntCur55"
+                      value="NZD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur56"
+                      id="cntCur56"
+                      value="CRC"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur57"
+                      id="cntCur57"
+                      value="XOF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur58"
+                      id="cntCur58"
+                      value="HRK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur59"
+                      id="cntCur59"
+                      value="CUP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur60"
+                      id="cntCur60"
+                      value="ANG"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur61"
+                      id="cntCur61"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur62"
+                      id="cntCur62"
+                      value="CZK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur63"
+                      id="cntCur63"
+                      value="DKK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur64"
+                      id="cntCur64"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur65"
+                      id="cntCur65"
+                      value="DJF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur66"
+                      id="cntCur66"
+                      value="XCD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur67"
+                      id="cntCur67"
+                      value="DOP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur224"
+                      id="cntCur224"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur68"
+                      id="cntCur68"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur69"
+                      id="cntCur69"
+                      value="EGP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur70"
+                      id="cntCur70"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur71"
+                      id="cntCur71"
+                      value="XAF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur72"
+                      id="cntCur72"
+                      value="ERN"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur73"
+                      id="cntCur73"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur74"
+                      id="cntCur74"
+                      value="ETB"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur75"
+                      id="cntCur75"
+                      value="FKP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur76"
+                      id="cntCur76"
+                      value="DKK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur77"
+                      id="cntCur77"
+                      value="FJD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur78"
+                      id="cntCur78"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur79"
+                      id="cntCur79"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur80"
+                      id="cntCur80"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur81"
+                      id="cntCur81"
+                      value="XPF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur82"
+                      id="cntCur82"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur83"
+                      id="cntCur83"
+                      value="XAF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur84"
+                      id="cntCur84"
+                      value="GMD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur85"
+                      id="cntCur85"
+                      value="GEL"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur86"
+                      id="cntCur86"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur87"
+                      id="cntCur87"
+                      value="GHS"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur88"
+                      id="cntCur88"
+                      value="GIP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur89"
+                      id="cntCur89"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur90"
+                      id="cntCur90"
+                      value="DKK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur91"
+                      id="cntCur91"
+                      value="XCD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur92"
+                      id="cntCur92"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur93"
+                      id="cntCur93"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur94"
+                      id="cntCur94"
+                      value="GTQ"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur95"
+                      id="cntCur95"
+                      value="GBP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur96"
+                      id="cntCur96"
+                      value="GNF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur97"
+                      id="cntCur97"
+                      value="XOF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur98"
+                      id="cntCur98"
+                      value="GYD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur99"
+                      id="cntCur99"
+                      value="HTG"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur100"
+                      id="cntCur100"
+                      value="HNL"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur101"
+                      id="cntCur101"
+                      value="HKD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur102"
+                      id="cntCur102"
+                      value="HUF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur103"
+                      id="cntCur103"
+                      value="ISK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur104"
+                      id="cntCur104"
+                      value="INR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur105"
+                      id="cntCur105"
+                      value="IDR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur106"
+                      id="cntCur106"
+                      value="IRR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur107"
+                      id="cntCur107"
+                      value="IQD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur108"
+                      id="cntCur108"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur109"
+                      id="cntCur109"
+                      value="GBP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur110"
+                      id="cntCur110"
+                      value="ILS"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur111"
+                      id="cntCur111"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur112"
+                      id="cntCur112"
+                      value="JMD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur113"
+                      id="cntCur113"
+                      value="JPY"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur114"
+                      id="cntCur114"
+                      value="GBP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur115"
+                      id="cntCur115"
+                      value="JOD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur116"
+                      id="cntCur116"
+                      value="KZT"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur117"
+                      id="cntCur117"
+                      value="KES"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur118"
+                      id="cntCur118"
+                      value="AUD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur119"
+                      id="cntCur119"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur120"
+                      id="cntCur120"
+                      value="KWD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur121"
+                      id="cntCur121"
+                      value="KGS"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur122"
+                      id="cntCur122"
+                      value="LAK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur123"
+                      id="cntCur123"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur124"
+                      id="cntCur124"
+                      value="LBP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur125"
+                      id="cntCur125"
+                      value="LSL"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur126"
+                      id="cntCur126"
+                      value="LRD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur127"
+                      id="cntCur127"
+                      value="LYD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur128"
+                      id="cntCur128"
+                      value="CHF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur129"
+                      id="cntCur129"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur130"
+                      id="cntCur130"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur131"
+                      id="cntCur131"
+                      value="MOP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur132"
+                      id="cntCur132"
+                      value="MKD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur133"
+                      id="cntCur133"
+                      value="MGA"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur134"
+                      id="cntCur134"
+                      value="MWK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur135"
+                      id="cntCur135"
+                      value="MYR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur136"
+                      id="cntCur136"
+                      value="MVR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur137"
+                      id="cntCur137"
+                      value="XOF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur138"
+                      id="cntCur138"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur139"
+                      id="cntCur139"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur140"
+                      id="cntCur140"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur141"
+                      id="cntCur141"
+                      value="MRU"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur142"
+                      id="cntCur142"
+                      value="MUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur143"
+                      id="cntCur143"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur144"
+                      id="cntCur144"
+                      value="MXN"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur145"
+                      id="cntCur145"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur146"
+                      id="cntCur146"
+                      value="MDL"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur147"
+                      id="cntCur147"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur148"
+                      id="cntCur148"
+                      value="MNT"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur149"
+                      id="cntCur149"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur150"
+                      id="cntCur150"
+                      value="XCD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur151"
+                      id="cntCur151"
+                      value="MAD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur152"
+                      id="cntCur152"
+                      value="MZN"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur153"
+                      id="cntCur153"
+                      value="MMK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur154"
+                      id="cntCur154"
+                      value="NAD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur155"
+                      id="cntCur155"
+                      value="AUD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur156"
+                      id="cntCur156"
+                      value="NPR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur157"
+                      id="cntCur157"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur158"
+                      id="cntCur158"
+                      value="XPF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur159"
+                      id="cntCur159"
+                      value="NZD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur160"
+                      id="cntCur160"
+                      value="NIO"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur161"
+                      id="cntCur161"
+                      value="XOF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur162"
+                      id="cntCur162"
+                      value="NGN"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur163"
+                      id="cntCur163"
+                      value="NZD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur164"
+                      id="cntCur164"
+                      value="AUD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur165"
+                      id="cntCur165"
+                      value="KPW"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur166"
+                      id="cntCur166"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur167"
+                      id="cntCur167"
+                      value="NOK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur168"
+                      id="cntCur168"
+                      value="OMR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur169"
+                      id="cntCur169"
+                      value="PKR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur170"
+                      id="cntCur170"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur171"
+                      id="cntCur171"
+                      value="ILS"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur172"
+                      id="cntCur172"
+                      value="PAB"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur173"
+                      id="cntCur173"
+                      value="PGK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur174"
+                      id="cntCur174"
+                      value="PYG"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur175"
+                      id="cntCur175"
+                      value="PEN"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur176"
+                      id="cntCur176"
+                      value="PHP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur177"
+                      id="cntCur177"
+                      value="NZD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur178"
+                      id="cntCur178"
+                      value="PLN"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur179"
+                      id="cntCur179"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur180"
+                      id="cntCur180"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur181"
+                      id="cntCur181"
+                      value="QAR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur182"
+                      id="cntCur182"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur183"
+                      id="cntCur183"
+                      value="RON"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur184"
+                      id="cntCur184"
+                      value="RUB"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur185"
+                      id="cntCur185"
+                      value="RWF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur186"
+                      id="cntCur186"
+                      value="WST"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur187"
+                      id="cntCur187"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur188"
+                      id="cntCur188"
+                      value="STD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur189"
+                      id="cntCur189"
+                      value="SAR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur190"
+                      id="cntCur190"
+                      value="XOF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur191"
+                      id="cntCur191"
+                      value="RSD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur192"
+                      id="cntCur192"
+                      value="SCR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur193"
+                      id="cntCur193"
+                      value="SLL"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur194"
+                      id="cntCur194"
+                      value="SGD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur195"
+                      id="cntCur195"
+                      value="ANG"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur196"
+                      id="cntCur196"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur197"
+                      id="cntCur197"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur198"
+                      id="cntCur198"
+                      value="SBD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur199"
+                      id="cntCur199"
+                      value="SOS"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur200"
+                      id="cntCur200"
+                      value="ZAR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur201"
+                      id="cntCur201"
+                      value="GBP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur202"
+                      id="cntCur202"
+                      value="KRW"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur203"
+                      id="cntCur203"
+                      value="SSP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur204"
+                      id="cntCur204"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur205"
+                      id="cntCur205"
+                      value="LKR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur206"
+                      id="cntCur206"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur207"
+                      id="cntCur207"
+                      value="SHP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur208"
+                      id="cntCur208"
+                      value="XCD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur209"
+                      id="cntCur209"
+                      value="XCD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur210"
+                      id="cntCur210"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur211"
+                      id="cntCur211"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur212"
+                      id="cntCur212"
+                      value="XCD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur213"
+                      id="cntCur213"
+                      value="SDG"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur214"
+                      id="cntCur214"
+                      value="SRD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur215"
+                      id="cntCur215"
+                      value="NOK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur216"
+                      id="cntCur216"
+                      value="SZL"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur217"
+                      id="cntCur217"
+                      value="SEK"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur218"
+                      id="cntCur218"
+                      value="CHF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur219"
+                      id="cntCur219"
+                      value="SYP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur220"
+                      id="cntCur220"
+                      value="TWD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur221"
+                      id="cntCur221"
+                      value="TJS"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur222"
+                      id="cntCur222"
+                      value="TZS"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur223"
+                      id="cntCur223"
+                      value="THB"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur225"
+                      id="cntCur225"
+                      value="XOF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur226"
+                      id="cntCur226"
+                      value="NZD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur227"
+                      id="cntCur227"
+                      value="TOP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur228"
+                      id="cntCur228"
+                      value="TTD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur229"
+                      id="cntCur229"
+                      value="GBP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur230"
+                      id="cntCur230"
+                      value="TND"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur231"
+                      id="cntCur231"
+                      value="TRY"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur232"
+                      id="cntCur232"
+                      value="TMT"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur233"
+                      id="cntCur233"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur234"
+                      id="cntCur234"
+                      value="AUD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur235"
+                      id="cntCur235"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur236"
+                      id="cntCur236"
+                      value="UGX"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur237"
+                      id="cntCur237"
+                      value="UAH"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur238"
+                      id="cntCur238"
+                      value="AED"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur239"
+                      id="cntCur239"
+                      value="GBP"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur251"
+                      id="cntCur251"
+                      value="USD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur240"
+                      id="cntCur240"
+                      value="UYU"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur241"
+                      id="cntCur241"
+                      value="UZS"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur242"
+                      id="cntCur242"
+                      value="VUV"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur243"
+                      id="cntCur243"
+                      value="EUR"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur244"
+                      id="cntCur244"
+                      value="VEF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur245"
+                      id="cntCur245"
+                      value="VND"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur246"
+                      id="cntCur246"
+                      value="XPF"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur247"
+                      id="cntCur247"
+                      value="MAD"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur248"
+                      id="cntCur248"
+                      value="YER"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur249"
+                      id="cntCur249"
+                      value="ZMW"
+                    />
+                    <input
+                      type="hidden"
+                      name="cntCur250"
+                      id="cntCur250"
+                      value="ZWD"
+                    />
+
+                    <div
+                      class="row gutters"
+                      data-select2-id="select2-data-5-3ypl"
+                    >
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <!-- Field wrapper start -->
+                        <div class="field-wrapper">
+                          <input
+                            type="text"
+                            class="form-control input-lg"
+                            name="user_firstname"
+                            id="user_firstname"
+                            placeholder="First Name *"
+                            value=""
+                          />
+                          <div class="field-placeholder">First Name *</div>
+                        </div>
+                        <!-- Field wrapper end -->
+                      </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <!-- Field wrapper start -->
+                        <div class="field-wrapper">
+                          <input
+                            type="text"
+                            class="form-control input-lg"
+                            name="user_lastname"
+                            id="user_lastname"
+                            placeholder="Last Name *"
+                            value=""
+                          />
+                          <div class="field-placeholder">Last Name *</div>
+                        </div>
+                        <!-- Field wrapper end -->
+                      </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <!-- Field wrapper start -->
+                        <div class="field-wrapper">
+                          <input
+                            type="text"
+                            class="form-control input-lg"
+                            name="user_email_address"
+                            id="user_email_address"
+                            placeholder="Email Address"
+                            value=""
+                          />
+                          <div class="field-placeholder">Email Address</div>
+                        </div>
+                        <!-- Field wrapper end -->
+                      </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <!-- Field wrapper start -->
+                        <div class="field-wrapper">
+                          <input
+                            type="text"
+                            class="form-control input-lg"
+                            name="user_phone"
+                            id="user_phone"
+                            placeholder="Phone Number"
+                            value=""
+                          />
+                          <div class="field-placeholder">Phone Number</div>
+                        </div>
+                        <!-- Field wrapper end -->
+                      </div>
+
+                      
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 w-100">
+                        <!-- Field wrapper start -->
+                        <div class="field-wrapper">
+                          <input
+                            type="password"
+                            class="form-control w-100"
+                            id="user_password"
+                            name="user_password"
+                            value=""
+                          />
+                          <div class="field-placeholder" style="color: #4b809f">
+                            Password *
+                          </div>
+                        </div>
+                        <!-- Field wrapper end -->
+                      </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 w-100">
+                        <!-- Field wrapper start -->
+                        <div class="field-wrapper">
+                          <input
+                            type="password"
+                            class="form-control w-100"
+                            id="confirm_password"
+                            name="confirm_password"
+                            value=""
+                          />
+                          <div class="field-placeholder" style="color: #4b809f">
+                            Confirm Password *
+                          </div>
+                        </div>
+                        <!-- Field wrapper end -->
+                      </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <!-- Field wrapper start -->
+                        <div class="field-wrapper">
+                          <input
+                            type="text"
+                            class="form-control input-lg"
+                            name="registration_code"
+                            id="registration_code"
+                            placeholder="Registration Code *"
+                            value=""
+                          />
+                          <div class="field-placeholder">Registration Code *</div>
+                        </div>
+                        <!-- Field wrapper end -->
+                      </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <!-- Field wrapper start -->
+                        <div class="field-wrapper">
+                          <select class="form-control" name="sex" id="sex">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                          </select>
+                          <div class="field-placeholder">Gender</div>
+                        </div>
+                        <!-- Field wrapper end -->
+                      </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <!-- Field wrapper start -->
+                        <div class="field-wrapper">
+                          <input
+                            type="date"
+                            class="form-control input-lg"
+                            name="date_of_birth"
+                            id="date_of_birth"
+                            value=""
+                          />
+                          <div class="field-placeholder">Date of Birth</div>
+                        </div>
+                        <!-- Field wrapper end -->
+                      </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <!-- Field wrapper start -->
+                        <div class="field-wrapper">
+                          <select class="form-control" name="country" id="country">
+                            <option value="">Select Country</option>
+                            <option value="US">United States</option>
+                            <option value="CA">Canada</option>
+                            <option value="GB">United Kingdom</option>
+                            <option value="DE">Germany</option>
+                            <option value="FR">France</option>
+                            <option value="AU">Australia</option>
+                            <option value="JP">Japan</option>
+                            <option value="CN">China</option>
+                            <option value="IN">India</option>
+                            <option value="BR">Brazil</option>
+                            <option value="ZA">South Africa</option>
+                            <option value="NG">Nigeria</option>
+                            <option value="EG">Egypt</option>
+                            <option value="KE">Kenya</option>
+                            <option value="GH">Ghana</option>
+                          </select>
+                          <div class="field-placeholder">Country</div>
+                        </div>
+                        <!-- Field wrapper end -->
+                      </div>
+
+                      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                        <!-- Field wrapper start -->
+                        <div class="field-wrapper">
+                          <select class="form-control" name="currency" id="currency">
+                            <option value="">Select Currency</option>
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="JPY">JPY - Japanese Yen</option>
+                            <option value="CAD">CAD - Canadian Dollar</option>
+                            <option value="AUD">AUD - Australian Dollar</option>
+                            <option value="CHF">CHF - Swiss Franc</option>
+                            <option value="CNY">CNY - Chinese Yuan</option>
+                            <option value="INR">INR - Indian Rupee</option>
+                            <option value="BRL">BRL - Brazilian Real</option>
+                            <option value="ZAR">ZAR - South African Rand</option>
+                            <option value="NGN">NGN - Nigerian Naira</option>
+                            <option value="EGP">EGP - Egyptian Pound</option>
+                            <option value="KES">KES - Kenyan Shilling</option>
+                            <option value="GHS">GHS - Ghanaian Cedi</option>
+                          </select>
+                          <div class="field-placeholder">Currency</div>
+                        </div>
+                        <!-- Field wrapper end -->
+                      </div>
+
+
+
+                    
+
+                
+
+                      <div
+                        class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12"
+                      >
+                        <button
+                          class="btn btn-primary mb-3 w-100"
+                          onclick="createProfileFunc()"
+                          id="submitBtn"
+                        >
+                          Submit Registration
+                        </button>
+                        <button
+                          class="btn btn-danger"
+                          type="reset"
+                          id="clear_msg"
+                          name="clear_msg"
+                          style="display: none"
+                        >
+                          Reset Form
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                  <div class="new-account mt-3 text-center">
+                    <p class="font-w500">
+                      Already have an account?
+                      <a class="text-primary" href="login.html" data-toggle="tab"
+                        >Sign In</a
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Required vendors -->
+    <script src="vendor/global/global.min.js"></script>
+    <script src="vendor/chart.js/Chart.bundle.min.js"></script>
+    <script src="vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+    <script src="./vendor/owl-carousel/owl.carousel.js"></script>
+    <!-- Apex Chart -->
+    <script src="vendor/apexchart/apexchart.js"></script>
+    <script src="vendor/chart.js/Chart.bundle.min.js"></script>
+
+    <!-- Chart piety plugin files -->
+    <script src="vendor/jquery-nice-select/js/jquery.nice-select.min.js"></script>
+    <script src="vendor/peity/jquery.peity.min.js"></script>
+
+    <!-- Dashboard 1 -->
+    <script src="./js/dashboard/banking.js"></script>
+    <script src="vendor/bootstrap-datetimepicker/js/moment.js"></script>
+    <script src="vendor/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="vendor/wow-master/dist/wow.min.js"></script>
+    <script src="js/custom.min.js"></script>
+    <script src="js/dlabnav-init.js"></script>
+    <script src="js/demo.js"></script>
+    <!--
+    <script src="js/styleSwitcher.js"></script>
+	-->
+
+    <!-- Date Range JS -->
+    <script src="extra/vendor/daterange/daterange.js"></script>
+    <script src="extra/vendor/daterange/custom-daterange.js"></script>
+
+    <!-- Required jquery and libraries -->
+
+    <script src="assets/vendor/daterangepicker/daterangepicker.js"></script>
+
+    <!-- chosen script -->
+    <script src="assets/vendor/chosen_v1.8.7/chosen.jquery.min.js"></script>
+
+    <!-- Chart js script -->
+    <script src="assets/vendor/chart-js-3.3.1/chart.min.js"></script>
+
+    <script type="text/javascript" src="assets/js/date_time.js"></script>
+    <script src="assets/js/jquery.bpopups2.min.js"></script>
+    <script src="assets/js/jquery.form.js"></script>
+
+    <script>
+      $(function () {
+        $("#datepicker")
+          .datepicker({
+            autoclose: true,
+            todayHighlight: true,
+          })
+          .datepicker("update", new Date());
+      });
+
+      $(".booking-calender .fa.fa-clock-o").removeClass(this);
+      $(".booking-calender .fa.fa-clock-o").addClass("fa-clock");
+
+      date_time("date_time");
+
+      $(document).ready(function () {
+        $(".my-select").selectpicker();
+      });
+    </script>
+
+    <script type="text/javascript" language="javascript">
+      function getXMLHTTP() {
+        //fuction to return the xml http object
+        var xmlhttp = false;
+        try {
+          xmlhttp = new XMLHttpRequest();
+        } catch (e) {
+          try {
+            xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+          } catch (e) {
+            try {
+              xmlhttp = new ActiveXObject("Msxml2.XMLHTTP");
+            } catch (e1) {
+              xmlhttp = false;
+            }
+          }
+        }
+
+        return xmlhttp;
+      }
+
+      function getdateFunc(filed_id) {
+        document.getElementById(filed_id).focus();
+      }
+
+      // Move createProfileFunc to the top so it's available when the button is clicked
+      function createProfileFunc() {
+        console.log("createProfileFunc called");
+
+        var emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+        var namePattern = /^[A-Za-z ]+$/;
+
+        var user_firstname = document.getElementById("user_firstname").value;
+        user_firstname = user_firstname.replace(/,/g, "");
+        user_firstname = user_firstname.replace(/^\s+|\s+$/g, "");
+
+        console.log("First name:", user_firstname);
+
+        if (user_firstname == "") {
+          alert("Please first name is not provided!");
+          document.getElementById("user_firstname").focus();
+          return false;
+        }
+
+        var user_lastname = document.getElementById("user_lastname").value;
+        user_lastname = user_lastname.replace(/,/g, "");
+        user_lastname = user_lastname.replace(/^\s+|\s+$/g, "");
+
+        if (user_lastname == "") {
+          alert("Please last name is not provided!");
+          document.getElementById("user_lastname").focus();
+          return false;
+        }
+
+        var user_email_address =
+          document.getElementById("user_email_address").value;
+        user_email_address = user_email_address.replace(/^\s+|\s+$/g, "");
+
+        if (user_email_address == "") {
+          alert("Email address is not provided!");
+          document.getElementById("user_email_address").focus();
+          return false;
+        }
+
+        var myemailCheck1 = emailPattern.test(user_email_address);
+
+        if (user_email_address != "" && myemailCheck1 == false) {
+          alert("Email address is invalid");
+          document.getElementById("user_email_address").focus();
+          return false;
+        }
+
+        var user_password = document.getElementById("user_password").value;
+        user_password = user_password.replace(/^\s+|\s+$/g, "");
+
+        if (user_password == "") {
+          alert("Password not provided!");
+          document.getElementById("user_password").focus();
+          return false;
+        }
+
+        var confirm_password = document.getElementById("confirm_password").value;
+        confirm_password = confirm_password.replace(/^\s+|\s+$/g, "");
+
+        if (confirm_password == "") {
+          alert("Please confirm your password!");
+          document.getElementById("confirm_password").focus();
+          return false;
+        }
+
+        if (confirm_password != user_password) {
+          alert("Passwords do not match");
+          document.getElementById("confirm_password").focus();
+          return false;
+        }
+
+        var registration_code = document.getElementById("registration_code").value;
+        if (!registration_code || registration_code.trim() === "") {
+          alert("Please enter registration code!");
+          document.getElementById("registration_code").focus();
+          return false;
+        }
+        registration_code = registration_code.trim();
+
+        // Prepare registration data
+        var registrationData = {
+          firstName: user_firstname,
+          lastName: user_lastname,
+          email: user_email_address,
+          phone: document.getElementById("user_phone").value || undefined,
+          password: user_password,
+          confirmPassword: confirm_password,
+          registrationCode: registration_code,
+          country: document.getElementById("country").value || undefined,
+          currency: document.getElementById("currency").value || undefined,
+          dateOfBirth: document.getElementById("date_of_birth").value || undefined,
+          sex: document.getElementById("sex").value || undefined
+        };
+
+        // Debug logging
+        console.log('Frontend - Registration data being sent:');
+        console.log('confirm_password variable:', confirm_password);
+        console.log('Full registrationData:', JSON.stringify(registrationData, null, 2));
+
+        // Show loading popup
+        if (typeof $.fn.bPopup === 'function') {
+          $("#popUpLoader").bPopup({
+            modalClose: false,
+            opacity: 0.3,
+            positionStyle: "fixed"
+          });
+        } else {
+          console.warn('bPopup plugin not loaded, showing loading popup with basic CSS');
+          $("#popUpLoader").show();
+        }
+
+        // Make API call to NestJS backend
+        fetch('http://localhost:3000/auth/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(registrationData)
+        })
+        .then(response => response.json())
+        .then(data => {
+          // Hide loading popup
+          document.getElementById("ClosePopLoader").click();
+
+          if (data.success) {
+            // Store token if provided
+            if (data.token) {
+              localStorage.setItem('authToken', data.token);
+            }
+
+            // Store user data in localStorage
+            var userData = {
+              id: data.user.id,
+              firstname: data.user.firstName,
+              lastname: data.user.lastName,
+              email: data.user.email,
+              phone: data.user.phone,
+              country: data.user.country,
+              currency: data.user.currency,
+              dob: data.user.dateOfBirth,
+              sex: data.user.sex,
+              registrationDate: new Date().toISOString()
+            };
+
+            localStorage.setItem('registeredUser', JSON.stringify(userData));
+
+            setTimeout(function() {
+              alert("Registration successful! Welcome to Cryptionary.");
+              location = "./";
+            }, 300);
+          } else {
+            // Handle registration errors
+            if (data.message) {
+              alert("Registration failed: " + data.message);
+            } else {
+              alert("Registration failed: Please check your information and try again.");
+            }
+          }
+        })
+        .catch(error => {
+          // Hide loading popup
+          document.getElementById("ClosePopLoader").click();
+
+          setTimeout(function() {
+            alert("Network error: Unable to connect to server. Please try again later.");
+          }, 500);
+        });
+      }
+    </script>
+
+    <script
+      src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit"
+      async
+      defer
+    ></script>
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+      var Tawk_API = Tawk_API || {},
+        Tawk_LoadStart = new Date();
+      (function () {
+        var s1 = document.createElement("script"),
+          s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = "https://embed.tawk.to/6890ccbe6ec67e192b91f343/1j1qpvj8v";
+        s1.charset = "UTF-8";
+        s1.setAttribute("crossorigin", "*");
+        s0.parentNode.insertBefore(s1, s0);
+      })();
+    </script>
+    <!--End of Tawk.to Script-->
+  </body>
+</html>

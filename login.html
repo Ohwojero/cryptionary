@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!--Title-->
+    <title>Cryptionary</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="author" content="" />
+    <meta name="robots" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Cryptionary" />
+    <meta property="og:title" content="Cryptionary" />
+    <meta property="og:description" content="Cryptionary" />
+
+    <!-- MOBILE SPECIFIC -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- FAVICONS ICON -->
+    <link rel="shortcut icon" type="image/png" href="images/favicon.png" />
+    <link
+      href="vendor/bootstrap-select/dist/css/bootstrap-select.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="vendor/swiper/css/swiper-bundle.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0"
+    />
+
+    <!-- Style css -->
+    <link class="main-css" href="/dashboard/css/style.css" rel="stylesheet" />
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+  </head>
+
+  <body class="body">
+    <div class="authincation d-flex flex-column flex-lg-row flex-column-fluid">
+      <div class="login-aside text-center d-flex flex-column flex-row-auto">
+        <div class="d-flex flex-column-auto flex-column pt-lg-40 pt-15">
+          <div class="text-center mb-lg-4 mb-2 pt-5 logo">
+            <a href="../">
+              <img src="images/logo-white.png" alt="" />
+            </a>
+          </div>
+          <h3 class="mb-2 text-white">Welcome back!</h3>
+          <p class="mb-4">Please login to your account</p>
+        </div>
+        <div class="aside-image position-relative"></div>
+      </div>
+      <div
+        class="container flex-row-fluid d-flex flex-column justify-content-center position-relative overflow-hidden p-7 mx-auto"
+      >
+        <div class="d-flex justify-content-center h-100 align-items-center">
+          <div id="loadingPop">
+            <input
+              type="button"
+              class="b-close"
+              style="
+                cursor: pointer;
+                position: absolute;
+                right: 10px;
+                top: 5px;
+                font-size: 18px;
+                font-weight: bold;
+                display: none;
+              "
+              id="CloseMeNowLog"
+            />
+            <i class="fa fa-spin fa-spinner" style="font-size: 40px"></i>
+          </div>
+
+          <div id="popUpLoader">
+            <input
+              type="button"
+              class="b-close"
+              style="
+                cursor: pointer;
+                position: absolute;
+                right: 10px;
+                top: 5px;
+                font-size: 18px;
+                font-weight: bold;
+                display: none;
+              "
+              id="ClosePopLoader"
+            />
+
+            <div id="processing">
+              <i class="fa fa-spin fa-spinner" style="font-size: 40px"></i>
+            </div>
+          </div>
+
+          <div class="authincation-content style-2">
+            <div class="row no-gutters">
+              <div class="col-xl-12 tab-content">
+                <div
+                  id="sign-up"
+                  class="auth-form tab-pane fade show active form-validation"
+                >
+                  <form
+                    class="form form-login"
+                    id="genLoginForm"
+                    name="genLoginForm"
+                    method="post"
+                    onsubmit="return false"
+                  >
+                    <input
+                      name="loginChk"
+                      id="loginChk"
+                      value="1"
+                      type="hidden"
+                    />
+
+                    <div class="text-center mb-4">
+                      <h3 class="text-center mb-2 text-dark">Account Login</h3>
+                      <!--
+										<span>Your Social Campaigns</span>
+										-->
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="email" class="form-label required"
+                        >Email address</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        value=""
+                        placeholder="Email"
+                        onFocus="if (this.placeholder == 'Email') {this.placeholder = '';}"
+                        onBlur="if (this.placeholder == '') {this.placeholder = 'Email';}"
+                        name="user_email_address"
+                        id="user_email_address"
+                      />
+                    </div>
+
+                    <div class="mb-3 position-relative">
+                      <label class="form-label required">Password</label>
+                      <input
+                        type="password"
+                        class="form-control"
+                        value=""
+                        id="dlab-password"
+                        name="user_password"
+                        type="password"
+                        placeholder="Password"
+                        onFocus="if (this.placeholder == 'Password') {this.placeholder = '';}"
+                        onBlur="if (this.placeholder == '') {this.placeholder = 'Password';}"
+                      />
+                      <span class="show-pass eye">
+                        <i class="fa fa-eye-slash"></i>
+                        <i class="fa fa-eye"></i>
+                      </span>
+                    </div>
+                    <div
+                      class="form-row d-flex justify-content-between mt-4 mb-2"
+                    >
+                      <!--
+										<div class="mb-3">
+											<div class="form-check custom-checkbox mb-0">
+												<input type="checkbox" class="form-check-input" id="customCheckBox1" required="">
+												<label class="form-check-label" for="customCheckBox1">Remember my preference</label>
+											</div>
+										</div>
+										-->
+                      <div class="mb-4">
+                        <a
+                          href="forgot-password.php"
+                          class="btn-link text-primary"
+                          >Forgot Password?</a
+                        >
+                      </div>
+                    </div>
+                    <button
+                      class="btn btn-block btn-primary"
+                      type="submit"
+                      onclick="genLoginFunc()"
+                    >
+                      Sign In
+                    </button>
+                  </form>
+                  <div class="new-account mt-3 text-center">
+                    <p class="font-w500">
+                      Don't have an account?
+                      <a class="text-primary" href="register.html" data-toggle="tab"
+                        >Sign Up</a
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--**********************************
+        Scripts
+    ***********************************-->
+    <!-- Required vendors -->
+    <script src="vendor/global/global.min.js"></script>
+    <script src="vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+    <script src="js/custom.min.js"></script>
+    <script src="js/dlabnav-init.js"></script>
+    <script src="js/demo.js"></script>
+    <!--
+	<script src="js/styleSwitcher.js"></script>
+	-->
+
+    <script src="js/jquery.bpopups2.min.js"></script>
+
+    <script type="text/javascript" language="javascript">
+      function getXMLHTTP() {
+        //fuction to return the xml http object
+        var xmlhttp = false;
+        try {
+          xmlhttp = new XMLHttpRequest();
+        } catch (e) {
+          try {
+            xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+          } catch (e) {
+            try {
+              xmlhttp = new ActiveXObject("Msxml2.XMLHTTP");
+            } catch (e1) {
+              xmlhttp = false;
+            }
+          }
+        }
+
+        return xmlhttp;
+      }
+
+      function genLoginFunc() {
+        var emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+
+        var user_email_address =
+          document.getElementById("user_email_address").value;
+        user_email_address = user_email_address.replace(/,/g, "");
+        user_email_address = user_email_address.replace(/^\s+|\s+$/g, "");
+
+        if (user_email_address == "") {
+          alert('Email address not provided!');
+          document.getElementById("user_email_address").focus();
+          return false;
+        }
+
+        var myemailCheck1 = emailPattern.test(user_email_address);
+
+        if (myemailCheck1 == false) {
+          alert('Please enter a valid email address!');
+          document.getElementById("user_email_address").focus();
+          return false;
+        }
+
+        var password = document.getElementById("dlab-password").value;
+        password = password.replace(/,/g, "");
+        password = password.replace(/^\s+|\s+$/g, "");
+
+        if (password == "") {
+          alert('Password not provided!');
+          document.getElementById("dlab-password").focus();
+          return false;
+        }
+
+        // Prepare data for JSON API
+        var loginData = {
+          email: user_email_address,
+          password: password
+        };
+
+        // Show loading popup
+        $("#popUpLoader").bPopup({
+          modalClose: false,
+          opacity: 0.3,
+          positionStyle: "fixed"
+        });
+
+        // Make API call to NestJS backend
+        fetch('http://localhost:3000/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(loginData)
+        })
+        .then(response => response.json())
+        .then(data => {
+          // Hide loading popup
+          document.getElementById("ClosePopLoader").click();
+
+          if (data.success) {
+            // Store token if provided
+            if (data.token) {
+              localStorage.setItem('authToken', data.token);
+            }
+
+            // Handle OTP requirement
+            if (data.requiresOTP) {
+              setTimeout(function() {
+                alert('OTP verification required. Please check your email.');
+                // Redirect to OTP verification page
+                location = "otp-verification.html";
+              }, 300);
+              return false;
+            }
+
+            // Successful login
+            setTimeout(function() {
+              alert('Login successful! Welcome back.');
+              location = "./";
+            }, 300);
+
+            return false;
+          } else {
+            // Handle login errors
+            if (data.message) {
+              alert('Login failed: ' + data.message);
+            } else {
+              alert('Login failed: Invalid credentials');
+            }
+            return false;
+          }
+        })
+        .catch(error => {
+          // Hide loading popup
+          document.getElementById("ClosePopLoader").click();
+
+          setTimeout(function() {
+            alert('Network error: Unable to connect to server. Please try again later.');
+          }, 500);
+
+          return false;
+        });
+      }
+    </script>
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+      var Tawk_API = Tawk_API || {},
+        Tawk_LoadStart = new Date();
+      (function () {
+        var s1 = document.createElement("script"),
+          s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = "https://embed.tawk.to/6890ccbe6ec67e192b91f343/1j1qpvj8v";
+        s1.charset = "UTF-8";
+        s1.setAttribute("crossorigin", "*");
+        s0.parentNode.insertBefore(s1, s0);
+      })();
+    </script>
+    <!--End of Tawk.to Script-->
+  </body>
+</html>
