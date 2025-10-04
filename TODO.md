@@ -1,46 +1,36 @@
-# Registration Error Fix - TODO
+# TODO: Implement Deposit History, Withdrawal, Withdrawal History, Account Features, and Investment Plans
 
-## ✅ Completed Fixes
+## Investment Plans
+- [x] Update InvestmentsService to return investment plans data
+- [x] Update dashboard frontend to display plans with styled buttons
 
-### Backend Fix
-- **File**: `cryptionary-backend/src/auth/auth.service.ts`
-- **Issue**: Added null check for `registrationCode` before calling `.toUpperCase()`
-- **Fix**: Added validation to throw proper error message when registration code is missing
+## Entities
+- [x] Create Account entity (src/entities/account.entity.ts)
+- [x] Create Deposit entity (src/entities/deposit.entity.ts)
+- [x] Create Withdrawal entity (src/entities/withdrawal.entity.ts)
+- [x] Update User entity with relations to Account, Deposit, Withdrawal
 
-### Frontend Fix
-- **File**: `register.html`
-- **Issue**: Improved registration code validation to handle undefined/empty values
-- **Fix**: Enhanced validation to use `trim()` and check for both null and empty values
+## Accounts Module
+- [x] Create AccountsModule (src/accounts/accounts.module.ts)
+- [x] Create AccountsController (src/accounts/accounts.controller.ts)
+- [x] Create AccountsService (src/accounts/accounts.service.ts)
 
-## 🧪 Testing Recommendations
+## Deposits Module
+- [x] Create DepositsModule (src/deposits/deposits.module.ts)
+- [x] Create DepositsController (src/deposits/deposits.controller.ts)
+- [x] Create DepositsService (src/deposits/deposits.service.ts)
+- [x] Create CreateDepositDto (src/deposits/dto/create-deposit.dto.ts)
 
-### Critical Path Testing
-1. **Empty Registration Code**: Try registering with no registration code entered
-2. **Whitespace Only**: Try registering with only spaces in registration code field
-3. **Valid Registration Code**: Try registering with valid codes (REG2024, CRYPTONARY, WELCOME123)
-4. **Invalid Registration Code**: Try registering with invalid registration code
+## Withdrawals Module
+- [x] Create WithdrawalsModule (src/withdrawals/withdrawals.module.ts)
+- [x] Create WithdrawalsController (src/withdrawals/withdrawals.controller.ts)
+- [x] Create WithdrawalsService (src/withdrawals/withdrawals.service.ts)
+- [x] Create CreateWithdrawalDto (src/withdrawals/dto/create-withdrawal.dto.ts)
 
-### Error Handling Testing
-1. **Backend Error Response**: Verify proper error messages are returned
-2. **Frontend Error Display**: Verify error messages are properly shown to user
-3. **Form Validation**: Verify form prevents submission with invalid data
+## App Module
+- [x] Update AppModule to import AccountsModule, DepositsModule, WithdrawalsModule
 
-### Integration Testing
-1. **Full Registration Flow**: Test complete registration process
-2. **Network Error Handling**: Test behavior when backend is unavailable
-3. **Success Flow**: Verify successful registration redirects properly
-
-## 📋 Next Steps
-
-- [ ] Test the registration functionality with various scenarios
-- [ ] Verify error messages are user-friendly
-- [ ] Confirm the fix resolves the original "Cannot read properties of undefined" error
-- [ ] Test edge cases and boundary conditions
-
-## 🎯 Expected Results
-
-After these fixes, the registration should:
-- ✅ Handle empty/undefined registration codes gracefully
-- ✅ Provide clear error messages to users
-- ✅ Prevent the "Cannot read properties of undefined" error
-- ✅ Maintain existing functionality for valid registrations
+## Admin Module Updates
+- [x] Update AdminService to handle deposits and withdrawals
+- [x] Update AdminController to add deposits/withdrawals endpoints
+- [x] Update AdminModule to include Deposit and Withdrawal entities

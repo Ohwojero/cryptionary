@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Transactions</title>
+  <link rel="stylesheet" href="css/admin-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+  <aside class="sidebar">
+    <div class="brand">Cryptionary Admin</div>
+    <ul>
+      <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+      <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+      <li><a href="transactions.html" class="active"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+      <li><a href="investments.html"><i class="fas fa-coins"></i> Investments</a></li>
+      <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+    </ul>
+    <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </aside>
+
+  <main>
+    <header>
+      <h1>All Transactions</h1>
+    </header>
+
+    <div class="card table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Amount</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>John Doe</td><td>$1,200</td><td>Deposit</td><td><span class="status success">Completed</span></td><td>Oct 4</td></tr>
+          <tr><td>Jane Smith</td><td>$500</td><td>Withdrawal</td><td><span class="status pending">Pending</span></td><td>Oct 4</td></tr>
+          <tr><td>Mike Brown</td><td>$2,000</td><td>Investment</td><td><span class="status success">Completed</span></td><td>Oct 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

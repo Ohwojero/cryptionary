@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Profile — Cryptionary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/user-dashboard.css">
+</head>
+<body>
+  <button class="menu-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+  <aside class="sidebar">
+    <div>
+      <div class="brand"><h2>Cryptionary</h2></div>
+      <ul class="nav">
+        <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+        <li><a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+        <li><a href="investments.html"><i class="fas fa-chart-line"></i> Investments</a></li>
+        <li><a href="deposits-withdrawals.html"><i class="fas fa-wallet"></i> Deposits & Withdrawals</a></li>
+        <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      </ul>
+    </div>
+    <div class="signout"><a href="#"><i class="fas fa-sign-out-alt"></i> Sign out</a></div>
+  </aside>
+
+  <main class="container">
+    <div class="topbar">
+      <div class="left"><h1>User Profile</h1></div>
+      <div class="user-controls"><button class="btn"><i class="fas fa-bell"></i></button><img class="avatar" src="assets/img/avatar.png"></div>
+    </div>
+
+    <div class="card profile">
+      <img class="avatar-lg" src="assets/img/avatar.png" alt="avatar">
+      <div class="meta">
+        <h2>Godstime Ohwojero</h2>
+        <div class="muted">Crypto Investor • Member since 2024</div>
+
+        <div class="form-card" style="margin-top:12px">
+          <form>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+              <div><label>Full name</label><input type="text" value="Godstime Ohwojero"></div>
+              <div><label>Email</label><input type="email" value="godstime@example.com"></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px">
+              <div><label>Phone</label><input type="text" value="+234 801 234 5678"></div>
+              <div><label>Country</label><input type="text" value="Nigeria"></div>
+            </div>
+            <div style="margin-top:12px">
+              <label>Preferred currency</label>
+              <select><option>USD</option><option>EUR</option><option selected>BTC</option><option>ETH</option></select>
+            </div>
+            <div style="margin-top:12px; display:flex; justify-content:flex-end">
+              <button class="btn" type="button">Save changes</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

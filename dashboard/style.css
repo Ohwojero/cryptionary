@@ -1,0 +1,288 @@
+/* ===========================
+   Global Reset & Base
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: #0f0f17;
+  color: #f5f6fa;
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ===========================
+   Wrapper Layout
+=========================== */
+.wrapper {
+  display: flex;
+  width: 100%;
+}
+
+/* ===========================
+   Sidebar
+=========================== */
+.sidebar {
+  width: 260px;
+  background: rgba(25, 25, 40, 0.95);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+}
+
+.sidebar-header {
+  text-align: center;
+  padding: 20px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-header h3 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #00e6a7;
+}
+
+.sidebar-menu {
+  list-style: none;
+  margin-top: 20px;
+  flex: 1;
+}
+
+.sidebar-menu li {
+  margin: 8px 0;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  color: #c5c7ce;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.sidebar-menu a i {
+  font-size: 1.2rem;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+  background: #00e6a7;
+  color: #0f0f17;
+  font-weight: 600;
+}
+
+/* ===========================
+   Main Content
+=========================== */
+.main-content {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(25, 25, 40, 0.85);
+  padding: 15px 20px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.header h1 {
+  font-size: 1.6rem;
+  color: #00e6a7;
+  font-weight: 600;
+}
+
+.user-info {
+  font-size: 0.95rem;
+  color: #bbb;
+}
+
+/* ===========================
+   Sections
+=========================== */
+.section {
+  display: none;
+  background: rgba(25, 25, 40, 0.85);
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.section.active {
+  display: block;
+}
+
+.section h2 {
+  margin-bottom: 20px;
+  color: #00e6a7;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* ===========================
+   Forms
+=========================== */
+form {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+form input,
+form textarea,
+form select {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5f6fa;
+  transition: border 0.3s;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+  border: 1px solid #00e6a7;
+}
+
+form textarea {
+  min-height: 90px;
+  resize: none;
+}
+
+form button {
+  background: #00e6a7;
+  color: #0f0f17;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+form button:hover {
+  background: #00c48d;
+}
+
+/* ===========================
+   Data Display Cards
+=========================== */
+#profile-data p,
+#wallet-data p,
+#trading-data p,
+#transactions-data p,
+#tickets-data p,
+#notifications-data p {
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #ddd;
+  border-left: 3px solid #00e6a7;
+}
+
+/* ===========================
+   Animations
+=========================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px;
+  }
+  .sidebar-menu {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+  }
+  .sidebar-menu a {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+  .main-content {
+    padding: 15px;
+  }
+}
+.card {
+   border: none;
+    border-radius: 16px; 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+    transition: transform 0.25s ease, box-shadow 0.25s ease; 
+    overflow: hidden; 
+  }
+  .card:hover {
+     transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+     }
+     .crypto-card {
+       color: white; 
+       text-align: center; 
+       padding: 20px; 
+      border-radius: 16px; 
+      font-weight: 600; 
+      background: linear-gradient(135deg, #2c3e50, #3498db); 
+    }
+    .crypto-card h5 { font-size: 1.1rem;
+       margin-bottom: 8px; 
+      }
+
+      .crypto-card p {
+         font-size: 0.95rem;
+         margin: 0; }
+
+          .investment-card { 
+            border-radius: 18px;
+             text-align: center;
+              padding: 20px; color: white; 
+          font-weight: 500;
+           background: linear-gradient(135deg, #ff6a00, #ee0979); 
+          }
+          

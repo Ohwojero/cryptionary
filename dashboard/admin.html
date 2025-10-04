@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Cryptionary</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="extra/css/bootstrap.min.css">
+    <link rel="stylesheet" href="icons/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="icons/line-awesome/css/line-awesome.min.css">
+    <link rel="stylesheet" href="/dashboard//admin.css">
+    <style>
+        .wrapper { display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background: #343a40; color: white; padding: 20px; position: fixed; height: 100vh; overflow-y: auto; }
+        .sidebar-header h3 { margin: 0; font-size: 24px; }
+        .sidebar-menu { list-style: none; padding: 0; margin-top: 20px; }
+        .sidebar-menu li { margin: 10px 0; }
+        .sidebar-menu a { color: white; text-decoration: none; display: flex; align-items: center; padding: 10px; border-radius: 5px; }
+        .sidebar-menu a:hover { background: #495057; }
+        .sidebar-menu i { margin-right: 10px; }
+        .main-content { margin-left: 250px; flex: 1; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .section { display: none; }
+        .section.active { display: block; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 5px 10px; margin: 2px; border: none; border-radius: 3px; cursor: pointer; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-warning { background: #ffc107; color: black; }
+        .btn-primary { background: #007bff; color: white; }
+        form { margin: 20px 0; }
+        input, select, textarea { margin: 5px; padding: 8px; width: 200px; }
+        .analytics { display: flex; flex-wrap: wrap; gap: 20px; }
+        .analytics div { background: #f8f9fa; padding: 20px; border-radius: 5px; flex: 1; min-width: 200px; }
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; position: relative; height: auto; }
+            .main-content { margin-left: 0; }
+            .header { flex-direction: column; align-items: flex-start; }
+            .analytics { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3>Admin Panel</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="showSection('users')"><i class="fas fa-users"></i> User Management</a></li>
+                <li><a href="#" onclick="showSection('transactions')"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+                <li><a href="#" onclick="showSection('orders')"><i class="fas fa-chart-line"></i> Trading/Orders</a></li>
+                <li><a href="#" onclick="showSection('analytics')"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                <li><a href="#" onclick="showSection('settings')"><i class="fas fa-cogs"></i> Settings</a></li>
+                <li><a href="#" onclick="showSection('roles')"><i class="fas fa-user-shield"></i> Admin Roles</a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="header">
+                <button onclick="goBackHome()" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Go Back Home</button>
+                <h1>Admin Dashboard</h1>
+                <div class="user-info">
+                    <span id="adminName">Welcome, Admin</span>
+                </div>
+            </header>
+
+            <!-- User Management -->
+            <div id="users-section" class="section active">
+                <h2>User Management</h2>
+                <table id="users-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>KYC</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-tbody"></tbody>
+                </table>
+            </div>
+
+            <!-- Transactions -->
+            <div id="transactions-section" class="section">
+                <h2>Transaction Management</h2>
+                <table id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Currency</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-tbody"></tbody>
+                </table>
+            </div>
+
+            <!-- Orders -->
+            <div id="orders-section" class="section">
+                <h2>Trading/Orders</h2>
+                <table id="orders-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Instrument</th>
+                            <th>Amount</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-tbody"></tbody>
+                </table>
+            </div>
+
+            <!-- Analytics -->
+            <div id="analytics-section" class="section">
+                <h2>System Analytics</h2>
+                <div class="analytics" id="analytics-data">
+                    <p>Loading analytics...</p>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div id="settings-section" class="section">
+                <h2>Settings</h2>
+                <form id="settings-form">
+                    <label>Transaction Fee (%): <input type="number" id="transactionFee" step="0.01"></label><br>
+                    <label>Daily Withdrawal Limit: <input type="number" id="dailyWithdrawalLimit"></label><br>
+                    <label>Monthly Withdrawal Limit: <input type="number" id="monthlyWithdrawalLimit"></label><br>
+                    <label>API Key: <input type="text" id="apiKey"></label><br>
+                    <label>API Secret: <input type="text" id="apiSecret"></label><br>
+                    <label>Announcement: <textarea id="announcement"></textarea></label><br>
+                    <label>Notifications Enabled: <input type="checkbox" id="notificationsEnabled"></label><br>
+                    <button type="button" onclick="updateSettings()">Update Settings</button>
+                </form>
+            </div>
+
+            <!-- Admin Roles -->
+            <div id="roles-section" class="section">
+                <h2>Admin Roles</h2>
+                <table id="admins-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admins-tbody"></tbody>
+                </table>
+                <form id="assign-role-form">
+                    <input type="number" id="userId" placeholder="User ID">
+                    <select id="role">
+                        <option value="user">User</option>
+                        <option value="moderator">Moderator</option>
+                        <option value="support">Support</option>
+                        <option value="superadmin">Superadmin</option>
+                    </select>
+                    <button type="button" onclick="assignRole()">Assign Role</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/admin';
+        let token = localStorage.getItem('authToken');
+
+        if (!token) {
+            window.location.href = '../login.html';
+        }
+
+        const headers = {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        };
+
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`${section}-section`).classList.add('active');
+            if (section === 'users') loadUsers();
+            if (section === 'transactions') loadTransactions();
+            if (section === 'orders') loadOrders();
+            if (section === 'analytics') loadAnalytics();
+            if (section === 'settings') loadSettings();
+            if (section === 'roles') loadAdmins();
+        }
+
+        async function loadUsers() {
+            try {
+                const response = await fetch(`${API_BASE}/users`, { headers });
+                const users = await response.json();
+                const tbody = document.getElementById('users-tbody');
+                tbody.innerHTML = users.map(u => `
+                    <tr>
+                        <td>${u.id}</td>
+                        <td>${u.firstName} ${u.lastName}</td>
+                        <td>${u.email}</td>
+                        <td>${u.status}</td>
+                        <td>${u.kycStatus}</td>
+                        <td>${u.role}</td>
+                        <td>
+                            <button class="btn btn-warning" onclick="updateUserStatus(${u.id}, 'active')">Activate</button>
+                            <button class="btn btn-danger" onclick="updateUserStatus(${u.id}, 'suspended')">Suspend</button>
+                            <button class="btn btn-primary" onclick="resetPassword(${u.id})">Reset PW</button>
+                            <button class="btn btn-success" onclick="viewKYC(${u.id})">View KYC</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        async function updateUserStatus(id, status) {
+            try {
+                await fetch(`${API_BASE}/users/${id}/status`, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify({ status })
+                });
+                loadUsers();
+            } catch (error) {
+                console.error('Error updating status:', error);
+            }
+        }
+
+        async function resetPassword(id) {
+            try {
+                await fetch(`${API_BASE}/users/${id}/reset-password`, { method: 'PUT', headers });
+                alert('Password reset');
+            } catch (error) {
+                console.error('Error resetting password:', error);
+            }
+        }
+
+        async function viewKYC(id) {
+            try {
+                const response = await fetch(`${API_BASE}/users/${id}/kyc`, { headers });
+                const data = await response.json();
+                alert(`KYC Status: ${data.kycStatus}\nDocuments: ${data.kycDocuments.join(', ')}`);
+            } catch (error) {
+                console.error('Error viewing KYC:', error);
+            }
+        }
+
+        async function loadTransactions() {
+            try {
+                const response = await fetch(`${API_BASE}/transactions`, { headers });
+                const transactions = await response.json();
+                const tbody = document.getElementById('transactions-tbody');
+                tbody.innerHTML = transactions.map(t => `
+                    <tr>
+                        <td>${t.id}</td>
+                        <td>${t.user.firstName} ${t.user.lastName}</td>
+                        <td>${t.type}</td>
+                        <td>${t.amount}</td>
+                        <td>${t.currency}</td>
+                        <td>${t.status}</td>
+                        <td>
+                            <button class="btn btn-success" onclick="updateTransactionStatus(${t.id}, 'completed')">Approve</button>
+                            <button class="btn btn-danger" onclick="updateTransactionStatus(${t.id}, 'failed')">Reject</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading transactions:', error);
+            }
+        }
+
+        async function updateTransactionStatus(id, status) {
+            try {
+                await fetch(`${API_BASE}/transactions/${id}/status`, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify({ status })
+                });
+                loadTransactions();
+            } catch (error) {
+                console.error('Error updating transaction:', error);
+            }
+        }
+
+        async function loadOrders() {
+            try {
+                const response = await fetch(`${API_BASE}/orders`, { headers });
+                const orders = await response.json();
+                const tbody = document.getElementById('orders-tbody');
+                tbody.innerHTML = orders.map(o => `
+                    <tr>
+                        <td>${o.id}</td>
+                        <td>${o.user.firstName} ${o.user.lastName}</td>
+                        <td>${o.type}</td>
+                        <td>${o.instrument}</td>
+                        <td>${o.amount}</td>
+                        <td>${o.price}</td>
+                        <td>${o.status}</td>
+                        <td>
+                            <button class="btn btn-danger" onclick="cancelOrder(${o.id})">Cancel</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading orders:', error);
+            }
+        }
+
+        async function cancelOrder(id) {
+            try {
+                await fetch(`${API_BASE}/orders/${id}/cancel`, { method: 'PUT', headers });
+                loadOrders();
+            } catch (error) {
+                console.error('Error canceling order:', error);
+            }
+        }
+
+        async function loadAnalytics() {
+            try {
+                const response = await fetch(`${API_BASE}/analytics`, { headers });
+                const data = await response.json();
+                document.getElementById('analytics-data').innerHTML = `
+                    <div><h3>Total Users</h3><p>${data.totalUsers}</p></div>
+                    <div><h3>Active Users</h3><p>${data.activeUsers}</p></div>
+                    <div><h3>Daily Transactions</h3><p>${data.dailyTransactions}</p></div>
+                    <div><h3>Total Revenue</h3><p>$${data.totalRevenue}</p></div>
+                `;
+            } catch (error) {
+                console.error('Error loading analytics:', error);
+            }
+        }
+
+        async function loadSettings() {
+            try {
+                const response = await fetch(`${API_BASE}/settings`, { headers });
+                const settings = await response.json();
+                document.getElementById('transactionFee').value = settings.transactionFee;
+                document.getElementById('dailyWithdrawalLimit').value = settings.dailyWithdrawalLimit;
+                document.getElementById('monthlyWithdrawalLimit').value = settings.monthlyWithdrawalLimit;
+                document.getElementById('apiKey').value = settings.apiKey;
+                document.getElementById('apiSecret').value = settings.apiSecret;
+                document.getElementById('announcement').value = settings.announcement;
+                document.getElementById('notificationsEnabled').checked = settings.notificationsEnabled;
+            } catch (error) {
+                console.error('Error loading settings:', error);
+            }
+        }
+
+        async function updateSettings() {
+            const settings = {
+                transactionFee: parseFloat(document.getElementById('transactionFee').value),
+                dailyWithdrawalLimit: parseFloat(document.getElementById('dailyWithdrawalLimit').value),
+                monthlyWithdrawalLimit: parseFloat(document.getElementById('monthlyWithdrawalLimit').value),
+                apiKey: document.getElementById('apiKey').value,
+                apiSecret: document.getElementById('apiSecret').value,
+                announcement: document.getElementById('announcement').value,
+                notificationsEnabled: document.getElementById('notificationsEnabled').checked
+            };
+            try {
+                await fetch(`${API_BASE}/settings`, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify(settings)
+                });
+                alert('Settings updated');
+            } catch (error) {
+                console.error('Error updating settings:', error);
+            }
+        }
+
+        async function loadAdmins() {
+            try {
+                const response = await fetch(`${API_BASE}/admins`, { headers });
+                const admins = await response.json();
+                const tbody = document.getElementById('admins-tbody');
+                tbody.innerHTML = admins.map(a => `
+                    <tr>
+                        <td>${a.id}</td>
+                        <td>${a.firstName} ${a.lastName}</td>
+                        <td>${a.email}</td>
+                        <td>${a.role}</td>
+                        <td></td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading admins:', error);
+            }
+        }
+
+        async function assignRole() {
+            const userId = document.getElementById('userId').value;
+            const role = document.getElementById('role').value;
+            try {
+                await fetch(`${API_BASE}/admins/${userId}/role`, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify({ role })
+                });
+                loadAdmins();
+            } catch (error) {
+                console.error('Error assigning role:', error);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('authToken');
+            window.location.href = '../login.html';
+        }
+
+        function goBackHome() {
+            window.location.href = '../index.html';
+        }
+
+        // Load default section
+        showSection('users');
+    </script>
+</body>
+</html>

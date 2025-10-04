@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Notifications — Cryptionary</title>
+  <link rel="stylesheet" href="css/user-dashboard.css">
+</head>
+<body>
+  <button class="menu-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+  <aside class="sidebar">
+    <div><div class="brand"><h2>Cryptionary</h2></div>
+      <ul class="nav">
+        <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+        <li><a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+        <li><a href="investments.html"><i class="fas fa-chart-line"></i> Investments</a></li>
+        <li><a href="deposits-withdrawals.html"><i class="fas fa-wallet"></i> Deposits & Withdrawals</a></li>
+        <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      </ul>
+    </div>
+    <div class="signout"><a href="#"><i class="fas fa-sign-out-alt"></i> Sign out</a></div>
+  </aside>
+
+  <main class="container">
+    <div class="topbar">
+      <div class="left"><h1>Notifications</h1></div>
+      <div class="user-controls"><img class="avatar" src="assets/img/avatar.png"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="color:#ffde59">Recent Updates</h3>
+      <ul class="notifications" style="margin-top:10px">
+        <li><i class="fas fa-check-circle" style="color:#39ff14"></i><div><strong>Deposit successful</strong><div class="muted">Your deposit of $1000 completed.</div></div></li>
+        <li><i class="fas fa-bullhorn" style="color:#ffde59"></i><div><strong>New plan launched</strong><div class="muted">"Crypto Booster" is now available.</div></div></li>
+        <li><i class="fas fa-info-circle" style="color:#7fb3ff"></i><div><strong>Withdrawal pending</strong><div class="muted">Your withdrawal is awaiting approval.</div></div></li>
+      </ul>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

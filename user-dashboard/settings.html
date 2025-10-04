@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Settings — Cryptionary</title>
+  <link rel="stylesheet" href="css/user-dashboard.css">
+</head>
+<body>
+  <button class="menu-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+  <aside class="sidebar">
+    <div><div class="brand"><h2>Cryptionary</h2></div>
+      <ul class="nav">
+        <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+        <li><a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+        <li><a href="investments.html"><i class="fas fa-chart-line"></i> Investments</a></li>
+        <li><a href="deposits-withdrawals.html"><i class="fas fa-wallet"></i> Deposits & Withdrawals</a></li>
+        <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      </ul>
+    </div>
+    <div class="signout"><a href="#"><i class="fas fa-sign-out-alt"></i> Sign out</a></div>
+  </aside>
+
+  <main class="container">
+    <div class="topbar">
+      <div class="left"><h1>Account Settings</h1></div>
+      <div class="user-controls"><img class="avatar" src="assets/img/avatar.png"></div>
+    </div>
+
+    <div class="form-card" style="max-width:720px">
+      <form>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+          <div><label>Username</label><input type="text" placeholder="JohnTrader"></div>
+          <div><label>Email</label><input type="email" placeholder="john@example.com"></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px">
+          <div><label>New password</label><input type="password" placeholder="********"></div>
+          <div><label>Confirm password</label><input type="password" placeholder="********"></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px">
+          <div><label>Language</label><select><option>English</option><option>French</option></select></div>
+          <div><label>Theme</label><select><option>Dark</option><option>Light</option></select></div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; justify-content:flex-end">
+          <button class="btn" type="button">Save Changes</button>
+        </div>
+      </form>
+    </div>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

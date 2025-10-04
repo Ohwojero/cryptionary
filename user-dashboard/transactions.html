@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Transactions — Cryptionary</title>
+  <link rel="stylesheet" href="css/user-dashboard.css">
+</head>
+<body>
+  <button class="menu-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+  <aside class="sidebar">
+    <div><div class="brand"><h2>Cryptionary</h2></div>
+      <ul class="nav">
+        <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+        <li><a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+        <li><a href="investments.html"><i class="fas fa-chart-line"></i> Investments</a></li>
+        <li><a href="deposits-withdrawals.html"><i class="fas fa-wallet"></i> Deposits & Withdrawals</a></li>
+        <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      </ul>
+    </div>
+    <div class="signout"><a href="#"><i class="fas fa-sign-out-alt"></i> Sign out</a></div>
+  </aside>
+
+  <main class="container">
+    <div class="topbar">
+      <div class="left"><h1>Transaction History</h1></div>
+      <div class="user-controls"><button class="btn"><i class="fas fa-download"></i></button><img class="avatar" src="assets/img/avatar.png"></div>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead><tr><th>Date</th><th>Type</th><th>Crypto</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>2025-10-04</td><td>Deposit</td><td>BTC</td><td>$1,200</td><td><span class="status completed">Completed</span></td></tr>
+          <tr><td>2025-10-03</td><td>Withdrawal</td><td>ETH</td><td>$400</td><td><span class="status pending">Pending</span></td></tr>
+          <tr><td>2025-10-02</td><td>Investment</td><td>USDT</td><td>$750</td><td><span class="status completed">Completed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

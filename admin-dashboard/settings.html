@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Settings</title>
+  <link rel="stylesheet" href="css/admin-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+  <aside class="sidebar">
+    <div class="brand">Cryptionary Admin</div>
+    <ul>
+      <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+      <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+      <li><a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+      <li><a href="investments.html"><i class="fas fa-coins"></i> Investments</a></li>
+      <li><a href="settings.html" class="active"><i class="fas fa-cog"></i> Settings</a></li>
+    </ul>
+    <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Admin Settings</h1>
+    </header>
+
+    <div class="card form-card">
+      <form>
+        <label>Site Name</label>
+        <input type="text" placeholder="Cryptionary">
+
+        <label>Admin Email</label>
+        <input type="email" placeholder="admin@cryptionary.com">
+
+        <label>Support Contact</label>
+        <input type="text" placeholder="+123 456 7890">
+
+        <label>Minimum Deposit ($)</label>
+        <input type="number" placeholder="50">
+
+        <button type="submit" class="btn-save">Save Changes</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

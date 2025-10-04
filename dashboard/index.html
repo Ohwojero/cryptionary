@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptionary Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="extra/css/bootstrap.min.css">
+    <link rel="stylesheet" href="icons/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="icons/line-awesome/css/line-awesome.min.css">
+    <link rel="stylesheet" href="/dashboard/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.1/dist/chartjs-chart-financial.min.js"></script>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3>Cryptionary</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="showSection('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" onclick="showSection('investments')"><i class="fas fa-chart-pie"></i> Investment</a></li>
+                <li><a href="#" onclick="showSection('deposit-history')"><i class="fas fa-history"></i> Deposit History</a></li>
+                <li><a href="#" onclick="showSection('withdrawal')"><i class="fas fa-money-bill-wave"></i> Withdrawal</a></li>
+                <li><a href="#" onclick="showSection('withdrawal-history')"><i class="fas fa-history"></i> Withdrawal History</a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="header">
+                <button onclick="goBackHome()" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Go Back Home</button>
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <span id="userName">Welcome, User</span>
+                </div>
+            </header>
+
+            <!-- Sections -->
+            <div id="dashboard-section" class="section active">
+                <h2>Dashboard</h2>
+                <div id="dashboard-data">
+                </div>
+            </div>
+
+            <div id="investments-section" class="section">
+                <h2>Investments</h2>
+                <div id="investments-data">
+                    <p>Loading investments...</p>
+                </div>
+            </div>
+
+            <div id="deposit-history-section" class="section">
+                <h2>Deposit History</h2>
+                <div id="deposit-history-data">
+                    <p>Loading deposit history...</p>
+                </div>
+            </div>
+
+            <div id="withdrawal-section" class="section">
+                <h2>Withdrawal</h2>
+                <div id="withdrawal-data">
+                    <p>Loading withdrawal...</p>
+                </div>
+            </div>
+
+            <div id="withdrawal-history-section" class="section">
+                <h2>Withdrawal History</h2>
+                <div id="withdrawal-history-data">
+                    <p>Loading withdrawal history...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/jquery.min.js"></script>
+    <script src="js/custom.min.js"></script>
+    <script>
+        const API_BASE = 'http://localhost:3000';
+        let token = localStorage.getItem('authToken');
+
+        if (!token) {
+            window.location.href = '../login.html';
+        }
+
+        const headers = {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        };
+
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`${section}-section`).classList.add('active');
+            if (section === 'dashboard') loadDashboard();
+            if (section === 'investments') loadInvestments();
+            if (section === 'deposit-history') loadDepositHistory();
+            if (section === 'withdrawal') loadWithdrawal();
+            if (section === 'withdrawal-history') loadWithdrawalHistory();
+        }
+
+        async function loadDashboard() {
+            try {
+                const response = await fetch(`${API_BASE}/dashboard`, { headers });
+                const data = await response.json();
+                const cryptos = [
+                    { name: 'Bitcoin', key: 'bitcoin_balance', color: '#FF6B35' },
+                    { name: 'Ethereum', key: 'ethereum_balance', color: '#4ECDC4' },
+                    { name: 'Tron', key: 'tron_balance', color: '#45B7D1' },
+                    { name: 'Doge', key: 'doge_balance', color: '#FFA07A' },
+                    { name: 'USDT TRC20', key: 'usdt_trc20_balance', color: '#98D8C8' },
+                    { name: 'BNB', key: 'bnb_balance', color: '#F7DC6F' },
+                    { name: 'Litecoin', key: 'litecoin_balance', color: '#BB8FCE' },
+                    { name: 'USDT ERC20', key: 'usdt_erc20_balance', color: '#85C1E9' }
+                ];
+                let html = '<div class="row">';
+                const lightColors = ['#FFA07A', '#98D8C8', '#F7DC6F', '#85C1E9'];
+                cryptos.forEach(crypto => {
+                    const balance = data[crypto.key] || 0;
+                    const textColor = lightColors.includes(crypto.color) ? 'black' : 'white';
+                    html += `<div class="col-md-3">
+                        <div class="card mb-3" style="background-color: ${crypto.color}; color: ${textColor};">
+                            <div class="card-body">
+                                <h5 class="card-title">${crypto.name}</h5>
+                                <p class="card-text">Balance: ${balance}</p>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+                html += '</div>';
+                document.getElementById('dashboard-data').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                document.getElementById('dashboard-data').innerHTML = '<p>Error loading dashboard data.</p>';
+            }
+        }
+
+        async function loadInvestments() {
+            try {
+                const response = await fetch(`${API_BASE}/investments`, { headers });
+                const data = await response.json();
+                const colors = {
+                    'Starter Plan': '#28a745',
+                    'Silver Plan': '#c0c0c0',
+                    'Advance Plan': '#ffc107',
+                    'Extended Plan': '#17a2b8',
+                    '24hours Plan': '#dc3545'
+                };
+                const lightColors = ['#c0c0c0', '#ffc107'];
+                document.getElementById('investments-data').innerHTML = `<div class="row">${data.map(plan => {
+                    const textColor = lightColors.includes(colors[plan.name]) ? 'black' : 'white';
+                    return `<div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card" style="background-color: ${colors[plan.name]}; color: ${textColor};">
+                            <div class="card-body">
+                                <h5 class="card-title">${plan.name}</h5>
+                                <p class="card-text">Increase: ${plan.increase}%</p>
+                                <p class="card-text">Min Deposit: $${plan.minDeposit}</p>
+                                <p class="card-text">Max Deposit: $${plan.maxDeposit}</p>
+                                <button class="btn btn-light" style="padding: 10px 20px; font-size: 16px; border-radius: 5px;" onclick="selectPlan('${plan.name}')">Select a Plan</button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('')}</div>`;
+            } catch (error) {
+                console.error('Error loading investments:', error);
+                document.getElementById('investments-data').innerHTML = '<p>Error loading investments data.</p>';
+            }
+        }
+
+        function selectPlan(planName) {
+            alert(`You selected ${planName}`);
+        }
+
+        async function loadDepositHistory() {
+            try {
+                const response = await fetch(`${API_BASE}/wallet/deposits`, { headers });
+                const data = await response.json();
+                document.getElementById('deposit-history-data').innerHTML = data.map(item => 
+                    `<p>Deposit: $${item.amount} ${item.currency} - Date: ${item.date}</p>`
+                ).join('');
+            } catch (error) {
+                console.error('Error loading deposit history:', error);
+                document.getElementById('deposit-history-data').innerHTML = '<p>Error loading deposit history.</p>';
+            }
+        }
+
+        async function loadWithdrawal() {
+            try {
+                const response = await fetch(`${API_BASE}/wallet/withdrawal`, { headers });
+                const data = await response.json();
+                document.getElementById('withdrawal-data').innerHTML = `
+                    <p>Current withdrawal status: ${JSON.stringify(data)}</p>
+                `;
+            } catch (error) {
+                console.error('Error loading withdrawal:', error);
+                document.getElementById('withdrawal-data').innerHTML = '<p>Error loading withdrawal data.</p>';
+            }
+        }
+
+        async function loadWithdrawalHistory() {
+            try {
+                const response = await fetch(`${API_BASE}/wallet/withdrawals`, { headers });
+                const data = await response.json();
+                document.getElementById('withdrawal-history-data').innerHTML = data.map(item =>
+                    `<p>Withdrawal: $${item.amount} ${item.currency} - Date: ${item.date}</p>`
+                ).join('');
+            } catch (error) {
+                console.error('Error loading withdrawal history:', error);
+                document.getElementById('withdrawal-history-data').innerHTML = '<p>Error loading withdrawal history.</p>';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('authToken');
+            window.location.href = '../login.html';
+        }
+
+        function goBackHome() {
+            window.location.href = '../index.html';
+        }
+
+        // Load default section
+        showSection('dashboard');
+    </script>
+</body>
+</html>
